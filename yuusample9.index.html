@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南足柄　放課後等デイサービス ゆう サイト</title>
+    <style>
+        /* --　- 全体の基本設定 --- */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: sans-serif; 
+            background-color: #fffaf0; 
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* スムーズスクロール（メニュークリック時に動く） */
+        html { scroll-behavior: smooth; }
+
+        /* ヘッダー */
+        header { 
+            background: #333; 
+            color: white; 
+            padding: 5px; 
+            text-align: center; 
+        }
+        header h1 { margin: 0; font-size: 1.5em; }
+
+        /* ヘッダー画像 */
+      .heroh-img {width: 100%;height: 400px;object-fit: cover;}       /* 横幅は画面いっぱいに */
+               /* ここで高さを固定（30pxは極端に細いので、まずは300pxなどで試してください） */
+               /* 指定したサイズに合わせて、画像をいい感じに切り抜いてくれます */
+
+        /* --- 【重要】旧サイドバーを横並びメニューに変更 --- */
+        nav.main-nav {
+            background-color: #fdfcf0;
+            border-bottom: 1px solid #ddd;
+            position: sticky; /* 上部に固定 */
+            top: 0;
+            z-index: 100;
+            padding: 10px 0;
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-list li a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 18px;
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .nav-list li a:hover {
+            background-color: #fff176; /* 蛍光ペン色 */
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* メインコンテンツの幅設定 */
+        main { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            padding: 30px 20px; 
+            background-color: white;
+        }
+
+        /* --- セクションごとの装飾 --- */
+        section { padding: 40px 0; border-bottom: 1px dashed #eee; }
+        section:last-child { border-bottom: none; }
+
+        /* 理念：私たちの想い */
+        .concept {
+            background-color: #fff9f0;
+            padding: 40px;
+            border-radius: 15px;
+            line-height: 2;
+        }
+        .concept-title { text-align: center; color: #d35400; margin-bottom: 30px; }
+        .highlight-text { font-size: 1.4em; font-weight: bold; color: #e67e22; text-align: center; margin-bottom: 25px; }
+        .concept-body p { text-align: center; }
+        .concept-body strong { color: #e67e22; }
+
+        /* 画像：横幅いっぱいに表示 */
+        main img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px;
+        }
+
+        /* --- 写真グリッド（3枚1段、4枚目は次段） --- */
+        .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .photo-item {
+            width: calc((100% - 50px) / 3); /* 3枚並び */
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .image-box { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+        .image-box img { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+        .photo-caption { padding: 10px; text-align: center; font-weight: bold; margin: 0; font-size: 0.9em; }
+
+        /* スマホ対応（画面が狭いとき） */
+        @media (max-width: 600px) {
+            .photo-item { width: calc((100% - 20px) / 2); } /* 2枚並び */
+            .nav-list { gap: 8px; }
+            .nav-list li a { padding: 6px 12px; font-size: 0.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>放課後等デイサービス ゆう</h1>
+    </header>
+    
+    <img src="木の背景にロゴ12-3.jpg" alt="ヘッダー" class="heroh-img">
+
+    <!-- 旧サイドバーをメニューとして配置 -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><a href="#section1">私たちの想い</a></li>
+            <li><a href="#section2">５領域</a></li>
+            <li><a href="#section3">一日の流れ</a></li>
+            <li><a href="#section4">活動の様子</a></li>
+            <li><a href="#section5">施設概要</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- セクション1: 私たちの想い -->
+        <section id="section1">
+            <div class="concept">
+                <h2 class="concept-title">私たちの想い</h2>
+                <div class="concept-body">
+                    <p class="highlight-text">遊びは子どもの主食です。</p>
+                    <p>
+                        子どもたちは、様々な遊びを通して自らを成長させていきます。<br>
+                        私たちは、子どもたちが自分のペースで自分のことを決めることが出来るように、<br>
+                        <strong>意思決定支援</strong>を進めていきます。<br>
+                        私たちは、地域に開かれた支援を目指します。
+                    </p>
+                </div>
+            </div>
+            <img src="you.jpg" alt="YOU">
+        </section>
+
+        <!-- セクション2: 5領域 -->
+        <section id="section2">
+            <img src="5領域.jpg" alt="5領域">
+        </section>
+
+        <!-- セクション3: 一日の流れ -->
+        <section id="section3">
+            <img src="一日の流れ.jpg" alt="一日の流れ">
+        </section>
+
+        <!-- セクション4: 活動の様子 -->
+        <section id="section4">
+            <h2 style="text-align: center;">活動の様子</h2>
+            <div class="photo-grid">
+                <div class="photo-item">
+                    <div class="image-box"><img src="アイス作り.jpg" alt="アイス作り"></div>
+                    <p class="photo-caption">アイス作り</p>
+                </div>
+                <div class="photo-item">
+                    <div class="image-box"><img src="蒼透さん菜陽さん.jpg" alt="一緒に活動"></div>
+                    <p class="photo-caption">お兄さんと一緒</p>
+                </div>
+                <div class="photo-item">
+                    <div class="image-box"><img src="優利さん.jpg" alt="一緒に活動"></div>
+                    <p class="photo-caption">美味しそう！</p>
+                </div>
+                <div class="photo-item">
+                    <div class="image-box"><img src="菜陽さん.jpg" alt="活動"></div>
+                    <p class="photo-caption">元気にピース</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- セクション5: 施設概要/問合せ -->
+        <section id="section5">
+           <h2>施設概要/問合せ</h2>
+         <div class="photo-grid">
+           <!-- 1枚目 -->
+          <div class="photo-item">
+          <img src="地図.jpg" alt="地図">
+          <p class="photo-caption">地図</p>
+           </div>
+           <!-- 2枚目 -->
+          <div class="photo-item">
+          <img src="管理者.jpg" alt="管理者">
+          <p class="photo-caption">TEL: 0465-55-8164（管理者　山﨑歩）</p>
+          </div>
+        </section>
+
+    </main>
+
+    <footer style="background:#333; color:white; text-align:center; padding:20px;">
+        <p>&copy; 2026 放課後等デイサービス ゆう</p>
+    </footer>
+
+</body>
+</html>
